@@ -1,0 +1,109 @@
+:root {
+    --bg-color: #e0e0e0;
+    --calc-bg: #f0f0f0;
+    --number-btn-bg: #ffffff;
+    --function-btn-bg: #c0c0c0;
+    --operator-btn-bg: #ff9500;
+    --text-color: #333;
+    --operator-text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 350px; /* Standard phone width */
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.2), 
+                -10px -10px 30px rgba(255, 255, 255, 0.8);
+    padding: 20px;
+}
+
+/* Display Styling */
+.display {
+    text-align: right;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #4a4a4a; /* Dark display */
+    color: var(--operator-text);
+    border-radius: 10px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    overflow-x: auto;
+}
+
+.previous-operand {
+    font-size: 1.5rem;
+    color: #a0a0a0;
+}
+
+.current-operand {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+/* Button Grid Styling */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 50%; /* Make them circular */
+    font-size: 1.5rem;
+    font-weight: 400;
+    padding: 20px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    /* Default number button style */
+    background-color: var(--number-btn-bg);
+    color: var(--text-color);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1), 
+                -4px -4px 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Special Button Styles */
+.function-btn {
+    background-color: var(--function-btn-bg);
+    color: var(--text-color);
+}
+
+.operator-btn {
+    background-color: var(--operator-btn-bg);
+    color: var(--operator-text);
+}
+
+/* Spanning buttons (like '0' in many calculators) */
+.span-2 {
+    grid-column: span 2;
+    border-radius: 40px; /* Rounded pill shape for spanning button */
+}
+
+/* Hover and Active effects for extraordinary feel */
+button:hover {
+    filter: brightness(0.95);
+}
+
+button:active {
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2), 
+                inset -2px -2px 5px rgba(255, 255, 255, 0.7);
+    transform: translateY(1px);
+}
